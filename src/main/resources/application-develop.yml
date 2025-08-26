@@ -4,3 +4,46 @@ server:
 spring:
   application:
     name: KafkaSetup
+
+
+  kafka:
+    bootstrap-servers: 192.168.110.229:9092,192.168.110.229:9094,192.168.110.229:9096
+    properties:
+      schema.registry.url: http://192.168.110.229:8081
+    consumer:
+      group-id: core-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.protobuf.KafkaProtobufDeserializer
+      properties:
+        specific.protobuf.value.type: ehsansadr.kafkasetup.core.UserReferralRequest
+
+
+
+
+logging:
+  level:
+    # General log levels
+    root: INFO
+
+    # Your own code (adjust to your base package)
+    ehsansadr: DEBUG
+    ehsansadr.helloworld: info
+
+    # Kafka client + Spring Kafka
+    org.springframework.kafka: info
+    org.apache.kafka.clients.NetworkClient: info
+    org.apache.kafka.clients.consumer.internals.Fetcher: info
+    org.apache.kafka.clients.producer.KafkaProducer: info
+    io.confluent.kafka: info
+
+    # Spring framework web logs
+    org.springframework.web: INFO
+
+    # Hibernate / SQL (if you use JPA, can make it TRACE for full queries)
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql: WARN
+
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 7

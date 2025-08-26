@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package helloworld;
+
+option java_package = "ehsansadr.kafkasetup.core";
+option java_multiple_files = true;
+option java_outer_classname = "CoreProto";
+
+// Enum for referral types
+enum ReferralType {
+  UNKNOWN = 0;
+  DISTRIBUTOR_VISITOR = 1;
+  CUSTOMER = 2;
+  PARTNER = 3;
+}
+
+// Message for user details
+message User {
+  int32 userId = 1;
+  string username = 2;
+  string email = 3;
+}
+
+// Message for referral request
+message UserReferralRequest {
+  User user = 1;
+  ReferralType referralType = 2;
+  repeated string tags = 3; // List of tags
+}
+
+// Message for referral response
+message UserReferralResponse {
+  ReferralType referralType = 1;
+  string partnerCompanyId = 2;
+  string partnerCompanyName = 3;
+  map<string, string> metadata = 4; // Key-value metadata
+}
+
+// Message for batch referral request
+message BatchReferralRequest {
+  repeated UserReferralRequest referrals = 1;
+}
+
+// Message for batch referral response
+message BatchReferralResponse {
+  repeated UserReferralResponse responses = 1;
+  string batchId = 2;
+}
+
+// Service definition
+service Greeter {
+  // Simple hello request
+  rpc SayHello (HelloRequest) returns (HelloReply);
+  // Single referral logging
+  rpc LogUserReferral (UserReferralRequest) returns (UserReferralResponse);
+  // Batch referral logging
+  rpc LogBatchReferral (BatchReferralRequest) returns (BatchReferralResponse);
+}
+
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloReply {
+  string message = 1;
+}

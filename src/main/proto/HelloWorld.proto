@@ -1,17 +1,53 @@
 syntax = "proto3";
 
+package ehsansadr.kafkasetup.grpc;
+
 option java_multiple_files = true;
-option java_package = "ehsansadr.KafkaSetup.grpc";
-option java_outer_classname = "HelloWorldProto";
+option java_package = "ehsansadr.kafkasetup.greeting";
+option java_outer_classname = "UserServiceProto";
 
-service HelloService {
-  rpc SayHello (HelloRequest) returns (HelloResponse);
+// ===========================
+// User Service for gRPC
+// ===========================
+service UserService {
+  // Unary RPC: client sends one request, gets one response
+  rpc GetGreeting (GreetingRequest) returns (GreetingResponse);
+
+  // Server streaming RPC: client sends request, gets stream of responses
+  rpc StreamGreetings (GreetingRequest) returns (stream GreetingResponse);
+
+  // Client streaming RPC: client sends stream, gets one aggregated response
+  rpc CollectUserNames (stream UserRequest) returns (UserResponse);
+
+  // Bidirectional streaming RPC
+  rpc ChatWithServer (stream UserRequest) returns (stream GreetingResponse);
 }
 
-message HelloRequest {
-  string name = 1;
+// ===========================
+// Messages
+// ===========================
+message GreetingRequest {
+  string name = 1;             // Name of the user
+  string language = 2;         // Optional: preferred language (en, fa, etc.)
 }
 
-message HelloResponse {
-  string message = 1;
+message GreetingResponse {
+  string message = 1;          // Greeting message
+  int64 timestamp = 2;         // Server timestamp (epoch millis)
+}
+
+message UserRequest {
+  string user_id = 1;          // Unique user identifier
+  string full_name = 2;        // Full name of the user
+  string email = 3;            // Email address
+}
+
+message UserResponse {
+  repeated UserInfo users = 1; // List of users
+}
+
+message UserInfo {
+  string user_id = 1;
+  string full_name = 2;
+  string email = 3;
 }
